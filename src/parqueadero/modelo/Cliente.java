@@ -1,16 +1,24 @@
 package parqueadero.modelo;
 
+import java.util.Optional;
+
 public class Cliente {
 
-    protected String nombre;
-    protected String correo;
-    protected boolean estudiante;
-    protected double totalPagado;
+    private final String nombre;
+    private final String correo;
+    private double totalPagado;
 
-    public Cliente(String nombre, String correo, boolean estudiante) {
+    public Cliente(String nombre, String correo) {
         this.nombre = nombre;
         this.correo = correo;
-        this.estudiante = estudiante;
+    }
+
+    public double calcularValor(double tarifaBase) {
+        return tarifaBase;
+    }
+
+    public String describirValor(String valorFormateado) {
+        return valorFormateado;
     }
 
     public void pagar(double valor) {
@@ -21,12 +29,8 @@ public class Cliente {
         return nombre;
     }
 
-    public String getCorreo() {
-        return correo;
-    }
-
-    public boolean isEstudiante() {
-        return estudiante;
+    public Optional<String> getCorreo() {
+        return Optional.ofNullable(correo);
     }
 
     public double getTotalPagado() {

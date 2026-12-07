@@ -1,20 +1,20 @@
 package parqueadero.modelo;
 
-public class Vehiculo {
+public abstract class Vehiculo {
 
-    protected String placa;
-    protected String tipo;
+    private final String identificador;
+    private final TipoVehiculo tipo;
 
-    public Vehiculo(String placa, String tipo) {
-        this.placa = placa;
+    protected Vehiculo(String identificador, TipoVehiculo tipo) {
+        this.identificador = identificador;
         this.tipo = tipo;
     }
 
-    public String getPlaca() {
-        return placa;
+    public String getIdentificador() {
+        return identificador;
     }
 
-    public String getTipo() {
+    public TipoVehiculo getTipo() {
         return tipo;
     }
 }

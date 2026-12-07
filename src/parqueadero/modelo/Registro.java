@@ -5,11 +5,13 @@ import java.time.LocalDateTime;
 public class Registro {
 
     public String identificador;
-    public String tipo;
+    public TipoVehiculo tipo;
     public Cliente cliente;
     public LocalDateTime horaEntrada;
     public LocalDateTime horaSalida;
+    public long horas;
     public double valor;
     public String medioPago;
+    public String referencia = "";
     public boolean activo;
 }
