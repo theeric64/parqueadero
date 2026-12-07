@@ -1,43 +1,40 @@
 package parqueadero.roles;
 
-import java.time.LocalDateTime;
+import parqueadero.servicio.ServicioCaja;
+import parqueadero.servicio.ServicioPromociones;
+import parqueadero.servicio.ServicioReportes;
 
-import parqueadero.modelo.Cliente;
-import parqueadero.modelo.Vehiculo;
-import parqueadero.servicio.ParqueaderoService;
+public class Administrador implements OperacionesAdministracion {
 
-public class Administrador implements OperacionesParqueadero {
+    private final String nombre;
+    private final ServicioCaja caja;
+    private final ServicioReportes reportes;
+    private final ServicioPromociones promociones;
 
-    private String nombre;
-    private ParqueaderoService servicio;
-
-    public Administrador(String nombre, ParqueaderoService servicio) {
+    public Administrador(String nombre, ServicioCaja caja, ServicioReportes reportes,
+            ServicioPromociones promociones) {
         this.nombre = nombre;
-        this.servicio = servicio;
+        this.caja = caja;
+        this.reportes = reportes;
+        this.promociones = promociones;
     }
 
-    @Override
-    public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
-        throw new UnsupportedOperationException("El administrador " + nombre + " no registra entradas");
-    }
-
-    @Override
-    public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {
-        throw new UnsupportedOperationException("El administrador " + nombre + " no registra salidas");
+    public String getNombre() {
+        return nombre;
     }
 
     @Override
     public void cerrarCaja() {
-        servicio.cerrarCaja();
+        caja.cerrarCaja();
     }
 
     @Override
     public void generarReporteMensual() {
-        servicio.generarReporteMensual();
+        reportes.generarReporteMensual();
     }
 
     @Override
     public void enviarCorreoPromocional(String mensaje) {
-        servicio.enviarCorreoPromocional(mensaje);
+        promociones.enviarCorreoPromocional(mensaje);
     }
 }
