@@ -4,38 +4,32 @@ import java.time.LocalDateTime;
 
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.Vehiculo;
-import parqueadero.servicio.ParqueaderoService;
+import parqueadero.servicio.ServicioEntradas;
+import parqueadero.servicio.ServicioSalidas;
 
-public class Taquillero implements OperacionesParqueadero {
+public class Taquillero implements OperacionesTaquilla {
 
-    private String nombre;
-    private ParqueaderoService servicio;
+    private final String nombre;
+    private final ServicioEntradas entradas;
+    private final ServicioSalidas salidas;
 
-    public Taquillero(String nombre, ParqueaderoService servicio) {
+    public Taquillero(String nombre, ServicioEntradas entradas, ServicioSalidas salidas) {
         this.nombre = nombre;
-        this.servicio = servicio;
+        this.entradas = entradas;
+        this.salidas = salidas;
+    }
+
+    public String getNombre() {
+        return nombre;
     }
 
     @Override
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
-        servicio.registrarEntrada(vehiculo, cliente, hora);
+        entradas.registrarEntrada(vehiculo, cliente, hora);
     }
 
     @Override
     public void registrarSalida(String identificador, LocalDateTime hora, String medioPago) {
-        servicio.registrarSalida(identificador, hora, medioPago);
-    }
-
-    @Override
-    public void cerrarCaja() {
-        throw new UnsupportedOperationException("El taquillero " + nombre + " no puede cerrar caja");
-    }
-
-    @Override
-    public void generarReporteMensual() {
-    }
-
-    @Override
-    public void enviarCorreoPromocional(String mensaje) {
+        salidas.registrarSalida(identificador, hora, medioPago);
     }
 }
